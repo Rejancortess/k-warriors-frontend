@@ -85,7 +85,9 @@ export default function ProductInventory() {
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Product | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Product | null>(null);
-  const [deniedAction, setDeniedAction] = useState<"edit" | "delete" | null>(null);
+  const [deniedAction, setDeniedAction] = useState<"edit" | "delete" | null>(
+    null,
+  );
   const isStaff = useAuthStore((state) => state.profile?.role === "STAFF");
 
   function requestEdit(product: Product) {
@@ -172,7 +174,8 @@ export default function ProductInventory() {
   const visible = filtered.slice(start, start + PAGE_SIZE);
   const from = filtered.length === 0 ? 0 : start + 1;
   const to = start + visible.length;
-  const filterLabel = FILTERS.find((item) => item.id === status)?.label ?? "All";
+  const filterLabel =
+    FILTERS.find((item) => item.id === status)?.label ?? "All";
 
   function selectStatus(next: StatusFilter) {
     setStatus(next);
@@ -255,14 +258,20 @@ export default function ProductInventory() {
                     <th className="px-4 py-4 text-left font-medium whitespace-nowrap">
                       Product Name
                     </th>
-                    <th className="px-4 py-4 text-center font-medium">Barcode</th>
+                    <th className="px-4 py-4 text-center font-medium">
+                      Barcode
+                    </th>
                     <th className="px-4 py-4 text-center font-medium leading-tight whitespace-nowrap">
                       Current
                       <br />
                       Stock
                     </th>
-                    <th className="px-4 py-4 text-center font-medium">Status</th>
-                    <th className="px-4 py-4 text-right font-medium">Actions</th>
+                    <th className="px-4 py-4 text-center font-medium">
+                      Status
+                    </th>
+                    <th className="px-4 py-4 text-right font-medium">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -298,7 +307,11 @@ export default function ProductInventory() {
                             </span>
                           </td>
                           <td className="px-4 py-5 text-center text-sm font-bold whitespace-nowrap">
-                            <span className={low ? "text-warning" : "text-slate-950"}>
+                            <span
+                              className={
+                                low ? "text-warning" : "text-slate-950"
+                              }
+                            >
                               {product.quantity.toLocaleString()}
                             </span>{" "}
                             <span
@@ -459,12 +472,15 @@ function StaffActionWarning({
         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-500">
           <AlertTriangle size={20} />
         </div>
-        <h2 id="staff-action-title" className="mt-4 text-lg font-bold text-slate-950">
+        <h2
+          id="staff-action-title"
+          className="mt-4 text-lg font-bold text-slate-950"
+        >
           You can't {verb} products
         </h2>
         <p className="mt-2 text-sm text-slate-500">
-          Staff accounts can view inventory, but only an administrator can {verb} a
-          product.
+          Staff accounts can view inventory, but only an administrator can{" "}
+          {verb} a product.
         </p>
         <div className="mt-6 flex justify-end">
           <button
@@ -502,7 +518,11 @@ function EditProductDialog({
     const minStockValue = Number(minStock);
     const priceValue = price.trim() === "" ? null : Number(price);
 
-    if (!trimmedName || minStock.trim() === "" || !Number.isInteger(minStockValue)) {
+    if (
+      !trimmedName ||
+      minStock.trim() === "" ||
+      !Number.isInteger(minStockValue)
+    ) {
       setMessage("Name and minimum stock are required.");
       return;
     }
@@ -537,10 +557,16 @@ function EditProductDialog({
         onSubmit={handleSubmit}
         className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
       >
-        <h2 id="edit-product-title" className="text-lg font-bold text-slate-950">
+        <h2
+          id="edit-product-title"
+          className="text-lg font-bold text-slate-950"
+        >
           Edit product
         </h2>
-        <label className="mt-5 block text-sm font-semibold text-slate-800" htmlFor="edit-name">
+        <label
+          className="mt-5 block text-sm font-semibold text-slate-800"
+          htmlFor="edit-name"
+        >
           Product name
         </label>
         <input
@@ -549,7 +575,10 @@ function EditProductDialog({
           onChange={(event) => setName(event.target.value)}
           className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
         />
-        <label className="mt-4 block text-sm font-semibold text-slate-800" htmlFor="edit-barcode">
+        <label
+          className="mt-4 block text-sm font-semibold text-slate-800"
+          htmlFor="edit-barcode"
+        >
           Barcode
         </label>
         <input
@@ -560,26 +589,36 @@ function EditProductDialog({
         />
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-semibold text-slate-800" htmlFor="edit-min">
-              Minimum stock
+            <label
+              className="block text-sm font-semibold text-slate-800"
+              htmlFor="edit-min"
+            >
+              (Minimum stock)
             </label>
             <input
               id="edit-min"
               inputMode="numeric"
               value={minStock}
-              onChange={(event) => setMinStock(event.target.value.replace(/\D/g, ""))}
+              onChange={(event) =>
+                setMinStock(event.target.value.replace(/\D/g, ""))
+              }
               className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slate-800" htmlFor="edit-price">
-              Price
+            <label
+              className="block text-sm font-semibold text-slate-800"
+              htmlFor="edit-price"
+            >
+              Cost
             </label>
             <input
               id="edit-price"
               inputMode="decimal"
               value={price}
-              onChange={(event) => setPrice(event.target.value.replace(/[^\d.]/g, ""))}
+              onChange={(event) =>
+                setPrice(event.target.value.replace(/[^\d.]/g, ""))
+              }
               className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
@@ -642,7 +681,10 @@ function DeleteProductDialog({
         aria-labelledby="delete-product-title"
         className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
       >
-        <h2 id="delete-product-title" className="text-lg font-bold text-slate-950">
+        <h2
+          id="delete-product-title"
+          className="text-lg font-bold text-slate-950"
+        >
           Delete {product.name}?
         </h2>
         <p className="mt-2 text-sm text-slate-500">

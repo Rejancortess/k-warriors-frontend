@@ -296,9 +296,7 @@ export default function AddStockContainer() {
           ) : null}
         </div>
 
-        {cameraOpen ? (
-          <BarcodeCamera onDetected={applyScannedCode} />
-        ) : null}
+        {cameraOpen ? <BarcodeCamera onDetected={applyScannedCode} /> : null}
 
         <label
           htmlFor="product-name"
@@ -394,7 +392,7 @@ export default function AddStockContainer() {
             htmlFor="min-stock"
             className="text-base font-bold text-slate-950"
           >
-            Minimum Stock <span className="text-warning">*</span>
+            (Minimum Stock) <span className="text-warning">*</span>
           </label>
           <span className="text-sm text-slate-400">Low stock alert</span>
         </div>
@@ -442,7 +440,7 @@ export default function AddStockContainer() {
 
         <div className="mt-6 flex items-end justify-between gap-3">
           <label htmlFor="price" className="text-base font-bold text-slate-950">
-            Price <span className="text-warning">*</span>
+            Cost <span className="text-warning">*</span>
           </label>
           <span className="text-sm text-slate-400">Per unit</span>
         </div>
